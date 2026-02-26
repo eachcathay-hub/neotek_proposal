@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neotek 越南新廠落成 - 數位邀請函設計企劃</title>
+    <style>
+        /* --- 核心色系調整：深灰底色 + 和諧藍色調 --- */
+        :root {
+            --bg-color: #121820;           /* 深邃的藍灰色背景，沉穩大氣 */
+            --card-bg: #1e2732;          /* 卡片背景，比背景稍亮，建立層次 */
+            --text-primary: #e6ecf0;     /* 主要文字，接近純白，高對比 */
+            --text-secondary: #90a4ae;   /* 次要文字，帶藍調的淺灰 */
+            
+            /* 和諧藍色調色盤 */
+            --accent-color: #3498db;     /* 主強調色：專業的鋼鐵藍 (取代原本的橘色) */
+            --border-color: #2c3e50;     /* 深色邊框 */
+            --prompt-bg: #0e141a;        /* 極深色的 Prompt 背景 */
+            --gemini-color: #00bcd4;     /* Gemini 強調色：明亮的天青藍，具科技感 */
+            --check-color: #2ecc71;      /* 確認項目綠色 (與藍色調和諧搭配) */
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'LiHei Pro', '微軟正黑體', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: var(--text-primary); /* 標題回歸淺色 */
+        }
+
+        header p {
+            color: var(--accent-color); /* 副標題使用主藍色 */
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+        
+        .gemini-title {
+            border-left: 4px solid var(--gemini-color);
+        }
+
+        .check-title {
+            border-left: 4px solid var(--check-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* 加深陰影，增加深色模式的立體感 */
+        }
+
+        /* 表格樣式 (工作排程) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 18px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-primary);
+            font-weight: bold;
+            width: 22%;
+            background-color: #263240; /* 表頭使用稍深的顏色區隔 */
+        }
+
+        td.highlight {
+            color: var(--accent-color); /* 強調日期使用主藍色 */
+            font-weight: bold;
+        }
+
+        td.holiday {
+            color: #546e7a;
+            font-style: italic;
+            background-color: rgba(0,0,0,0.2); /* 假日欄位壓暗 */
+        }
+
+        /* 提案列表與通用列表樣式 */
+        .proposal-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .proposal-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .proposal-title {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .ai-tag {
+            background-color: rgba(52, 152, 219, 0.15); /* 使用主藍色的半透明背景 */
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-color);
+            margin-left: 12px;
+            font-weight: normal;
+        }
+
+        .proposal-desc {
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .prompt-box {
+            background-color: var(--prompt-bg);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #b0bec5; /* Prompt 文字改為淺灰，易於閱讀 */
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .prompt-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #78909c;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        /* 預設列表項目符號 */
+        ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        ul li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color); /* 使用主藍色 */
+            font-size: 0.8rem;
+            top: 4px;
+        }
+
+        /* Gemini 區塊的列表項目符號 */
+        .gemini-list li::before {
+            color: var(--gemini-color); /* 使用 Gemini 天青藍 */
+        }
+
+        /* 確認項目區塊的列表樣式 (Checkbox 風格) */
+        .check-list li {
+            padding-left: 35px;
+        }
+        
+        .check-list li::before {
+            content: "☐";
+            color: var(--check-color);
+            font-size: 1.6rem;
+            top: -3px;
+        }
+
+        ul li strong {
+            color: var(--text-primary);
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>NEOTEK 越南新廠落成</h1>
+            <p>數位邀請函設計企劃與專案排程</p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">01. 專案工作排程</h2>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>2/26 (四)</th>
+                        <td class="highlight">方向收斂 (今日)</td>
+                        <td>初步討論，美商背景與重工業調性，確立提案內容與時程</td>
+                    </tr>
+                    <tr>
+                        <th>2/27 - 3/1</th>
+                        <td class="holiday">🌴 228 連假</td>
+                        <td class="holiday">放假</td>
+                    </tr>
+                    <tr>
+                        <th>3/4 (三)</th>
+                        <td class="highlight">草圖檢視</td>
+                        <td>帶著 AI 生成的 Moodboard 與 3 款 Layout 進行團隊對焦。</td>
+                    </tr>
+                    <tr>
+                        <th>3/5 (四)</th>
+                        <td class="highlight">對主管進度報告</td>
+                        <td>帶著 AI 生成的 Moodboard 與 3 款 Layout 進度報告。</td>
+                    </tr>
+                    <tr>
+                        <th>3/11 (三)</th>
+                        <td class="highlight">對主管提案</td>
+                        <td>針對選定方向提出高完成度設計，確認層級與細節。</td>
+                    </tr>
+                    <tr>
+                        <th>3/13 (五)</th>
+                        <td class="highlight">對大老闆提案</td>
+                        <td>最終視覺與互動概念展示 </td>
+                    </tr>
+                    <tr>
+                        <th>3/16 (一)</th>
+                        <td class="highlight">對大老闆提案(預備日)</td>
+                        <td>最終視覺與互動概念展示 </td>
+                    </tr>
+                    <tr>
+                        <th>3/17-20 </th>
+                        <td class="highlight">完稿交付</td>
+                        <td>數位邀請函切圖、前端工程交付或最終檔案輸出。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">02. 設計目標與定位</h2>
+            <div class="proposal-desc">
+                <p><strong>品牌調性：</strong>美商跨國企業的大氣穩健、國際化標準、重工業製造的力量感與精準度。</p>
+                <p><strong>核心訊息：</strong>將越南新廠定位為 Neotek「強化全球供應鏈 (Global Supply Chain)」的關鍵戰略拼圖。</p>
+                <p><strong>預期體驗：</strong>透過俐落的數位互動，讓賓客感受到企業強大的硬實力與現代化佈局。</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">03. 視覺發想與圖像 AI 提示詞</h2>
+            
+            <div class="proposal-item">
+                <div class="proposal-title">
+                    (待討論) 提案一：重工業全球鏈結 (Industrial Global Blueprint)
+                    <span class="ai-tag">宏觀戰略</span>
+                </div>
+                <div class="proposal-desc">
+                    <strong>主標：</strong>Expanding Global Excellence <br>
+                    <strong>概念：</strong>捨棄生技感的發光網格，改用鋼鐵灰與工業橘。以帶有磨損質感的金屬表面結合工程藍圖，展現重型物流與跨國版圖的扎實感。
+                </div>
+                <div class="prompt-box">
+                    <span class="prompt-label">Midjourney Prompt:</span>
+                    A dark industrial background for a corporate invitation, representing a global automotive supply chain. Heavy steel textures, dark brushed metal, subtle mechanical blueprints or CAD drawings integrated into the surface. Industrial orange and dark grey color palette. A sense of heavy manufacturing, logistics, and robust American industrial power. No glowing neon, no sci-fi nodes. High contrast, photorealistic, bold and masculine corporate aesthetic, negative space for typography --ar 16:9
+                </div>
+            </div>
+
+            <div class="proposal-item">
+                <div class="proposal-title">
+                    (待討論) 提案二：極致工藝與精密製造 (Precision Engineering)
+                    <span class="ai-tag">硬核技術</span>
+                </div>
+                <div class="proposal-desc">
+                    <strong>主標：</strong>Precision in Motion <br>
+                    <strong>概念：</strong>聚焦在抽象的精密金屬齒輪或 CNC 加工細節。透過微距鏡頭展現無可挑剔的金屬切面反光，傳遞強大的製造動能。
+                </div>
+                <div class="prompt-box">
+                    <span class="prompt-label">Midjourney Prompt:</span>
+                    Macro photography of abstract precision automotive engineering. Interlocking polished metal gears, sleek metallic cylinders, and CNC machined surfaces. Dark grey background, dramatic studio lighting, sharp metallic reflections. High-end manufacturing process, heavy industry, dynamic power, mechanical perfection. Hardcore American industrial aesthetic, photorealistic, 85mm lens, depth of field, elegant and powerful, no specific single car part --ar 16:9
+                </div>
+            </div>
+
+            <div class="proposal-item">
+                <div class="proposal-title">
+                    (待討論) 提案三：嶄新佈局與現代抽象 (Powering the Next Chapter)
+                    <span class="ai-tag">現代大氣</span>
+                </div>
+                <div class="proposal-desc">
+                    <strong>主標：</strong>Powering the Next Chapter <br>
+                    <strong>概念：</strong>用大面積的深色留白搭配俐落幾何光影，隱約勾勒出現代化廠房的輪廓。以純粹的空間感與建築剪影帶出「新篇章」的氣勢。
+                </div>
+                <div class="prompt-box">
+                    <span class="prompt-label">Midjourney Prompt:</span>
+                    Abstract architectural silhouette of a modern manufacturing plant. Dark minimalist background, subtle neon blue edge lighting outlining the geometric factory shape. Clean, modern, high-end corporate aesthetic, expansive layout, futuristic industrial vibe, plenty of negative space for text, sleek design --ar 16:9
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title gemini-title">04. 透過 Gemini AI 產出創意發想</h2>
+            <div class="proposal-desc">
+                <p>在設計執行前與過程中，將 Gemini 作為專屬的企劃與文案大腦，加速收斂創意並提升提案完整度：</p>
+            </div>
+            <ul class="gemini-list">
+                <li>
+                    <strong>文案與語氣塑造 (Copywriting & Tone)</strong><br>
+                    針對跨國賓客，發想符合美商高階主管語氣的中英雙語邀請函內文，以及具備高開信率的 Email 邀請信主旨，確保文字溝通的專業度與俐落感。
+                </li>
+                <li>
+                    <strong>互動體驗分鏡腳本 (UX Storyboarding)</strong><br>
+                    梳理一頁式網頁的互動邏輯與轉場特效。透過 Gemini 產出精準的「動態概念與分鏡腳本」，讓我們能完美規劃整體體驗，後續交由前端工程執行時能大幅減少溝通落差。
+                </li>
+                <li>
+                    <strong>資訊架構優化 (Information Architecture)</strong><br>
+                    將繁雜的活動資訊（如：總裁致辭、廠房亮點、交通接駁、RSVP 表單）進行邏輯分類與收斂，快速規劃出最適合行動裝置閱讀的 UI 區塊層級。
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title check-title">05. 確認項目 (Checklist)</h2>
+            <div class="proposal-desc">
+                <p>為確保專案在極緊湊的時程內順利推進，需於前期會議先行確立以下執行共識：</p>
+            </div>
+            <ul class="check-list">
+                <li>
+                    <strong>設計時程規劃</strong><br>
+                    確認 3/5 草圖檢視、3/11 主管提案、3/15 老闆提案這三個重要節點。
+                </li>
+                <li>
+                    <strong>設計形式 (最終交付規格)</strong><br>
+                    確認本次數位邀請函的最終落地形式：是一般靜態的長條圖 (EDM)、帶有滾動視差特效的一頁式網頁 (Web Landing Page)？這將直接影響完稿的作業時間。
+                </li>
+                <li>
+                    <strong>對長官提案形式</strong><br>
+                    確認 3/15 提案當天，是線上還是實體？
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+</body>
+</html>
